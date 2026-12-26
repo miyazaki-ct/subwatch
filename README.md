@@ -104,4 +104,12 @@ The `Windows GUI screenshots` workflow is manually triggered with **Run workflow
 
 Download and inspect the artifact from the completed Actions run. A green job or a non-empty PNG is not visual approval by itself. These checks cover the specific CI runner configuration, not every Windows version, physical device, display scale, native file dialog, or installer. Packaged `.exe` behavior is outside these source-mode workflows.
 
+## Current validation
+
+- Core tests pass on Ubuntu and Windows with Python 3.12 and 3.14.
+- Source-mode Windows GUI rendering and interactions were checked on a 1024x768 GitHub-hosted runner, including actual screenshot review.
+- Physical Windows devices, every display scale, native file dialogs, and packaged executables remain outside the current validation scope.
+
+Detailed run evidence is recorded in [ROADMAP.md](ROADMAP.md).
+
 No real billing CSV, local database, or real financial screenshot belongs in test fixtures, Actions artifacts, issues, or the repository.

@@ -1,27 +1,27 @@
 # Roadmap
 
 ## Current status
-The source-mode standard-library Python MVP is implemented in the cloud workspace. Core behavior and the real Tkinter UI have been exercised on Ubuntu, including actual screenshot inspection. Follow-up fixes now cover formatting-variant overlapping statements, same-day confidence handling, and invalid backup roots. No GitHub repository has been created or pushed, so Windows CI remains unexecuted.
+The source-mode standard-library Python MVP is publicly available at https://github.com/miyazaki-ct/subwatch on the `main` branch. Linux and Windows core tests pass, the real Tkinter UI has been exercised on both platforms, and the README embeds local interface screenshots. No standalone executable has been produced.
 
-## Local-only task state
-The requested local implementation, Linux verification, documentation, CI configuration, and corrective regression fixes are complete. There is no remaining in-progress local development item.
+## Validated scope
+- Thirty standard-library unit tests cover CSV decoding, mapping, duplicate imports, recurring-charge detection, confidence, review persistence, backups, reports, and private file output.
+- Linux GUI evidence covers the main window, candidate evidence, import mapping, compact sizing, CJK rendering, and repeated imports.
+- Windows source-mode GUI evidence covers a desktop probe, four application states, review persistence, and import idempotence on a 1024x768 GitHub-hosted runner.
+- Public README images are repository-local PNG files whose published hashes match the verified source images.
 
 ## Pending verification
-- GitHub Actions core matrix and Windows desktop probe have not run because this task is local-only.
-- Future Windows PNGs require actual visual inspection after a workflow run; green CI alone is insufficient.
-- Windows coverage will be limited to the specific runner configuration unless additional device and display-scale checks are added.
+- Physical Windows devices, additional Windows versions, display scaling configurations, and native file dialogs are not covered.
 - Packaged Windows executable behavior is not covered by the source-mode workflows.
-
-## Pending decisions
-- Any future GitHub repository owner, name, and visibility before pushing.
-- Whether to approve a packaging tool if standalone executables become a requirement.
+- A standalone executable requires a separately approved packaging tool and packaged-app tests.
 
 ## Product boundaries
 - No bank synchronization, cloud account, telemetry, automatic cancellation, exchange-rate lookup, or encrypted-at-rest claim.
 - Recurring payments remain candidates until reviewed; rent, utilities, and other periodic charges can be false positives.
-- No real financial data may enter fixtures, screenshots, workflow artifacts, or version control.
+- No real financial data may enter fixtures, screenshots, workflow artifacts, issues, or version control.
 
 ## Recent completions
+- 2026-12-26 12:59 Published the public English repository with local README interface screenshots and recorded the validated platform scope.
+- 2026-12-26 12:59 Fitted Windows capture windows to the available desktop and added out-of-bounds rejection to prevent black borders and clipped evidence.
 - 2026-12-26 11:52 Fixed overlapping-statement candidate suppression, limited high confidence to three distinct charge days, added controlled non-object backup rejection, and corrected CI and summary documentation.
 - 2026-12-26 11:36 Added Linux four-state GUI capture, CJK evidence, GUI import idempotence checks, evidence/preview scrolling, and monthly plus annual summary display.
 - 2026-12-26 11:31 Added the Windows desktop probe, blank-image rejection, four-state synthetic GUI capture, core OS/Python matrix, and manual screenshot workflow.
@@ -29,10 +29,10 @@ The requested local implementation, Linux verification, documentation, CI config
 - 2026-12-26 11:31 Added standard-library CSV decoding, column mapping, amount normalization, occurrence-aware IDs, monthly/yearly candidates, review overrides, SQLite persistence, JSON analysis, and atomic private backups.
 
 ## Recent verification
+- 2026-12-26 12:59 Core run 51899645382 at commit 88706faef6c5865fe71990cd732abbe498c0ed0b completed successfully. Jobs 160459860550, 160459860836, 160459860849, and 160459860872 passed on Ubuntu and Windows with Python 3.12 and 3.14.
+- 2026-12-26 12:59 Windows GUI run 51899673707 and job 160459956994 completed successfully. The desktop probe and four application PNGs were visually reviewed: no out-of-bounds black regions, missing controls, or overlap remained; status text, scrollbars, totals, and CJK text were visible.
+- 2026-12-26 12:59 Verified the public README and both raw PNG resources. Their SHA-256 values matched the local images, and local-only documentation and artifacts returned HTTP 404.
+- 2026-12-26 12:59 Initial Windows GUI run 51899306556 completed successfully, but visual review rejected its out-of-bounds captures. The capture bounds fix was committed and independently re-run before acceptance.
 - 2026-12-26 11:52 Ran 30 standard-library unit tests on Ubuntu with Python 3.14.4; all passed, including case-variant overlapping statements, high-frequency filtering with same-day rows, confidence inflation prevention, and four invalid backup root types.
 - 2026-12-26 11:52 Ran the real Tkinter review/import smoke in a temporary directory; two candidates remained high-confidence after overlapping imports and repeated imports stayed idempotent.
-- 2026-12-26 11:36 Ran the final AST dependency and sensitive-content audits: no non-standard runtime imports, secrets, outbound upload logic, or dynamic execution were found. The local Git repository has no remote.
-- 2026-12-26 11:36 Ran 26 standard-library unit tests on Ubuntu with Python 3.14.4 after the GUI changes; all passed.
-- 2026-12-26 11:36 Launched the real Tkinter UI with synthetic data and captured four states at normal and compact sizes. Inspected the actual PNGs: no overlap or missing controls, monthly/annual totals were correct, scrollbars were visible, and Japanese text rendered without tofu.
-- 2026-12-26 11:36 Exercised candidate selection, review persistence, automatic CSV mapping, and repeated GUI import callbacks; the first import inserted 3 synthetic rows and the second inserted 0.
-- 2026-12-26 11:31 Compiled application and GUI capture Python sources with `py_compile`; no syntax errors were reported. PowerShell capture behavior remains unexecuted.
+- 2026-12-26 11:36 Launched the real Tkinter UI with synthetic data and captured four Linux states. Actual PNG inspection found no overlap or missing controls, and monthly/annual totals, scrollbars, and Japanese text were correct.
