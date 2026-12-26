@@ -5,7 +5,7 @@ import tempfile
 import tkinter as tk
 from pathlib import Path
 
-from gui_support import capture_window, populate_synthetic_store, verify_gui_import_cycle, write_manifest
+from gui_support import capture_window, fit_window_to_screen, populate_synthetic_store, verify_gui_import_cycle, write_manifest
 from subwatch.storage import Store
 
 
@@ -26,7 +26,7 @@ def main() -> None:
         app = SubwatchApp(root, store)
         dialog = None
         try:
-            root.geometry("1200x760+10+10")
+            fit_window_to_screen(root, 1200, 760)
             root.update()
             first = output / "01-main-window.png"
             capture_window(root, first)
@@ -56,7 +56,7 @@ def main() -> None:
                 encoding="utf-8",
             )
             dialog = app.open_import_from_path(source)
-            dialog.window.geometry("900x740+40+20")
+            fit_window_to_screen(dialog.window, 900, 740)
             dialog.window.update()
             if dialog.variables["date"].get() != "Date" or dialog.variables["amount"].get() != "Amount":
                 raise AssertionError("Automatic CSV column mapping failed in the real dialog")
@@ -66,7 +66,7 @@ def main() -> None:
             dialog.window.destroy()
             dialog = None
 
-            root.geometry("960x640+20+20")
+            fit_window_to_screen(root, 960, 640)
             root.update()
             fourth = output / "04-compact-window.png"
             capture_window(root, fourth)

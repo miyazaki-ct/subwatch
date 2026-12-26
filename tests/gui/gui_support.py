@@ -50,6 +50,18 @@ def populate_synthetic_store(store: Store) -> None:
     store.save_review(Review("EXAMPLE STREAMING", "USD", "confirmed", "Example Streaming", "auto"))
 
 
+def fit_window_to_screen(window: object, width: int, height: int, margin: int = 20) -> None:
+    screen_width = window.winfo_screenwidth()
+    screen_height = window.winfo_screenheight()
+    fitted_width = min(width, screen_width - 2 * margin)
+    fitted_height = min(height, screen_height - 2 * margin - 40)
+    if fitted_width < 320 or fitted_height < 200:
+        raise RuntimeError("Desktop is too small for the requested GUI capture")
+    x = max(0, (screen_width - fitted_width) // 2)
+    window.geometry(f"{fitted_width}x{fitted_height}+{x}+{margin}")
+    window.update()
+
+
 def settle_window(window: object) -> None:
     window.deiconify()
     window.lift()
@@ -67,6 +79,8 @@ def capture_window(window: object, output: Path) -> None:
     y = window.winfo_rooty()
     width = window.winfo_width()
     height = window.winfo_height()
+    if x < 0 or y < 0 or x + width > window.winfo_screenwidth() or y + height > window.winfo_screenheight():
+        raise RuntimeError(f"Window extends beyond the desktop: x={x}, y={y}, width={width}, height={height}")
     output.parent.mkdir(parents=True, exist_ok=True)
     metadata = output.with_suffix(".json")
     result = subprocess.run(
