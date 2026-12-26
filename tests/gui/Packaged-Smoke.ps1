@@ -52,8 +52,8 @@ function Activate-Window {
 }
 
 function Move-AppWindow {
-    param([IntPtr]$Handle, [int]$Width, [int]$Height)
-    if (-not [SubwatchNative]::MoveWindow($Handle, 10, 10, $Width, $Height, $true)) {
+    param([IntPtr]$Handle, [int]$Width, [int]$Height, [int]$X = 10, [int]$Y = 10)
+    if (-not [SubwatchNative]::MoveWindow($Handle, $X, $Y, $Width, $Height, $true)) {
         throw "Unable to resize the application window."
     }
     Start-Sleep -Milliseconds 700
@@ -138,7 +138,7 @@ $dialog = [SubwatchNative]::GetForegroundWindow()
 if ($dialog -eq [IntPtr]::Zero) {
     throw "The import dialog did not become active."
 }
-Move-AppWindow $dialog 900 688
+Move-AppWindow $dialog 1024 768 0 0
 Activate-Window $dialog
 Capture-AppWindow $dialog "02-packaged-import-dialog.png"
 $dialogRect = Get-AppRect $dialog
