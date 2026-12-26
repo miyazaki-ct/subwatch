@@ -1,5 +1,10 @@
 # Subwatch
 
+[![Core tests](https://github.com/miyazaki-ct/subwatch/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/miyazaki-ct/subwatch/actions/workflows/tests.yml)
+[![Windows GUI](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-gui.yml/badge.svg?branch=main)](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-gui.yml)
+[![Python 3.12 | 3.14](https://img.shields.io/badge/Python-3.12%20%7C%203.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Linux and Windows](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows-2ea44f)](#current-validation)
+
 Subwatch is a local-first desktop utility for finding recurring charges in billing CSV files and tracking subscription costs. It runs entirely on the user's device: there is no account, server, bank synchronization, telemetry, or remote processing.
 
 The application uses Python's standard library and Tkinter. The current distribution is source-based; no standalone Windows executable is produced.

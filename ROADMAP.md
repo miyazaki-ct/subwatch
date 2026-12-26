@@ -20,6 +20,7 @@ The source-mode standard-library Python MVP is publicly available at https://git
 - No real financial data may enter fixtures, screenshots, workflow artifacts, issues, or version control.
 
 ## Recent completions
+- 2026-12-26 13:08 Added README badges for live core and Windows GUI status, supported Python versions, and validated desktop platforms.
 - 2026-12-26 12:59 Published the public English repository with local README interface screenshots and recorded the validated platform scope.
 - 2026-12-26 12:59 Fitted Windows capture windows to the available desktop and added out-of-bounds rejection to prevent black borders and clipped evidence.
 - 2026-12-26 11:52 Fixed overlapping-statement candidate suppression, limited high confidence to three distinct charge days, added controlled non-object backup rejection, and corrected CI and summary documentation.
