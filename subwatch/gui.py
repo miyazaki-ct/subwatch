@@ -210,6 +210,8 @@ class SubwatchApp:
         self.show_excluded_variable = tk.BooleanVar(value=False)
         self._configure_styles()
         self._build_menu()
+        self.root.bind("<Control-o>", lambda _: self.open_import_dialog())
+        self.root.bind("<Control-e>", lambda _: self.export_analysis())
         self._build_layout()
         self.refresh()
 
@@ -427,8 +429,8 @@ class SubwatchApp:
     def _build_menu(self) -> None:
         menu = tk.Menu(self.root)
         file_menu = tk.Menu(menu, tearoff=False)
-        file_menu.add_command(label="Import CSV...", command=self.open_import_dialog)
-        file_menu.add_command(label="Export analysis...", command=self.export_analysis)
+        file_menu.add_command(label="Import CSV...", accelerator="Ctrl+O", command=self.open_import_dialog)
+        file_menu.add_command(label="Export analysis...", accelerator="Ctrl+E", command=self.export_analysis)
         file_menu.add_separator()
         file_menu.add_command(label="Back up local data...", command=self.backup_data)
         file_menu.add_command(label="Restore and merge backup...", command=self.restore_data)
