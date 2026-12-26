@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Current status
-The standard-library Python MVP is publicly available at https://github.com/miyazaki-ct/subwatch on the `main` branch. The redesigned Tkinter interface has been verified on Linux and Windows, and the Windows package workflow produces a tested one-file `Subwatch.exe` with SHA-256 evidence. The executable is unsigned and distributed only as a temporary Actions artifact, not as a GitHub Release.
+The standard-library Python MVP is publicly available at https://github.com/miyazaki-ct/subwatch on the `main` branch. The redesigned Tkinter interface has been verified on Linux and Windows, and version 0.1.0 is distributed under the MIT License with a tested one-file `Subwatch.exe` and SHA-256 evidence. The executable is unsigned; stable downloads are published through GitHub Releases and build evidence remains available through temporary Actions artifacts.
 
 ## Validated scope
 - Thirty standard-library unit tests cover CSV decoding, mapping, duplicate imports, recurring-charge detection, confidence, review persistence, backups, reports, and private file output.
@@ -13,7 +13,7 @@ The standard-library Python MVP is publicly available at https://github.com/miya
 ## Pending verification
 - Physical Windows devices, additional Windows versions, display scaling configurations, and native file dialogs are not covered.
 - The executable is unsigned; SmartScreen behavior, physical-device installation, and code-signing setup are not covered.
-- No permanent GitHub Release has been created. Actions artifacts expire according to their retention setting.
+- Code signing is not configured. Temporary Actions artifacts expire according to their retention setting, while Release assets provide stable downloads.
 
 ## Product boundaries
 - No bank synchronization, cloud account, telemetry, automatic cancellation, exchange-rate lookup, or encrypted-at-rest claim.
@@ -21,6 +21,7 @@ The standard-library Python MVP is publicly available at https://github.com/miya
 - No real financial data may enter fixtures, screenshots, workflow artifacts, issues, or version control.
 
 ## Recent completions
+- 2026-12-26 15:16 Added the MIT License and permanent GitHub Release download guidance for version 0.1.0 while retaining unsigned-build and platform-validation disclosures.
 - 2026-12-26 14:58 Published the redesigned finance workspace and added pinned one-file Windows packaging with real packaged CSV, SQLite, JSON export, keyboard shortcut, and screenshot verification.
 - 2026-12-26 13:48 Reworked the local interface into a branded finance workspace with a gradient canvas header, subscription-line artwork, adaptive compact branding, candidate counts, friendlier review labels, grouped import options, and refreshed local README images.
 - 2026-12-26 13:30 Refined the local Tkinter visual hierarchy with a dark header, accent summary cards, responsive metric wrapping, table striping, consistent buttons, and a higher-contrast evidence area; refreshed local README screenshots.

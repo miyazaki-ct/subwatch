@@ -5,6 +5,7 @@
 [![Windows package](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-package.yml/badge.svg?branch=main)](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-package.yml)
 [![Python 3.12 | 3.14](https://img.shields.io/badge/Python-3.12%20%7C%203.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Linux and Windows](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows-2ea44f)](#current-validation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Subwatch is a local-first desktop utility for finding recurring charges in billing CSV files and tracking subscription costs. It runs entirely on the user's device: there is no account, server, bank synchronization, telemetry, or remote processing.
 
@@ -34,11 +35,11 @@ Recurring charges are candidates, not guaranteed subscriptions. Rent, utilities,
 
 The manually triggered [Windows package workflow](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-package.yml) builds a one-file `Subwatch.exe` on `windows-latest` with Python 3.12 and PyInstaller 6.22.3.
 
-1. Open a successful workflow run and download the `subwatch-windows-<run-id>` artifact.
-2. Verify `Subwatch.exe` against the included `Subwatch.exe.sha256` file.
+1. Download `Subwatch.exe` and `Subwatch.exe.sha256` from [GitHub Releases](https://github.com/miyazaki-ct/subwatch/releases).
+2. Verify the executable against the SHA-256 file.
 3. Run `Subwatch.exe`; Python does not need to be installed separately.
 
-The executable is unsigned and is currently distributed only as a temporary Actions artifact, not as a GitHub Release. Windows may display a SmartScreen prompt for an unsigned application.
+The executable is unsigned. Windows may display a SmartScreen prompt for an unsigned application. Stable downloads are published through GitHub Releases; temporary Actions artifacts provide additional build evidence.
 
 The packaged smoke test launches the actual executable with isolated synthetic data, imports CSV through the GUI, verifies three SQLite rows, exports an analysis containing one high-confidence candidate and three evidence rows, and captures the rendered application. No real statement or local database is uploaded.
 
@@ -132,3 +133,7 @@ Download and inspect the artifact from the completed Actions run. A green job or
 Detailed run evidence is recorded in [ROADMAP.md](ROADMAP.md).
 
 No real billing CSV, local database, or real financial screenshot belongs in test fixtures, Actions artifacts, issues, or the repository.
+
+## License
+
+Subwatch is available under the [MIT License](LICENSE).
