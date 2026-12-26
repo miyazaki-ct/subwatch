@@ -139,7 +139,7 @@ if ($dialog -eq [IntPtr]::Zero) {
 Move-AppWindow $dialog 1024 768 0 0
 Activate-Window $dialog
 Capture-AppWindow $dialog "02-packaged-import-dialog.png"
-[System.Windows.Forms.SendKeys]::SendWait("%i")
+[System.Windows.Forms.SendKeys]::SendWait("^i")
 Start-Sleep -Milliseconds 2500
 [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
 Start-Sleep -Milliseconds 2500

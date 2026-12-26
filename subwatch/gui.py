@@ -47,7 +47,7 @@ class ImportDialog:
         self.window.transient(parent)
         self.window.configure(background="#eef2f7")
         self._build()
-        self.window.bind("<Alt-i>", lambda _: self._import())
+        self.window.bind("<Control-i>", lambda _: self._import())
 
     def _build(self) -> None:
         self.window.columnconfigure(0, weight=1)
