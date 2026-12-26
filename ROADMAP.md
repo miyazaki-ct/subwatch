@@ -1,18 +1,19 @@
 # Roadmap
 
 ## Current status
-The source-mode standard-library Python MVP is publicly available at https://github.com/miyazaki-ct/subwatch on the `main` branch. Linux and Windows core tests pass, the real Tkinter UI has been exercised on both platforms, and the README embeds local interface screenshots. No standalone executable has been produced.
+The standard-library Python MVP is publicly available at https://github.com/miyazaki-ct/subwatch on the `main` branch. The redesigned Tkinter interface has been verified on Linux and Windows, and the Windows package workflow produces a tested one-file `Subwatch.exe` with SHA-256 evidence. The executable is unsigned and distributed only as a temporary Actions artifact, not as a GitHub Release.
 
 ## Validated scope
 - Thirty standard-library unit tests cover CSV decoding, mapping, duplicate imports, recurring-charge detection, confidence, review persistence, backups, reports, and private file output.
 - Linux GUI evidence covers the main window, candidate evidence, import mapping, compact sizing, CJK rendering, and repeated imports.
 - Windows source-mode GUI evidence covers a desktop probe, four application states, review persistence, and import idempotence on a 1024x768 GitHub-hosted runner.
-- Public README images are repository-local PNG files whose published hashes match the verified source images.
+- README images are repository-local PNG files whose published hashes are checked against the visually reviewed sources.
+- The packaged executable is smoke-tested through real GUI CSV import, three-row SQLite persistence, one-candidate JSON export with three evidence rows, and packaged screenshot review.
 
 ## Pending verification
 - Physical Windows devices, additional Windows versions, display scaling configurations, and native file dialogs are not covered.
-- Packaged Windows executable behavior is not covered by the source-mode workflows.
-- A standalone executable requires a separately approved packaging tool and packaged-app tests.
+- The executable is unsigned; SmartScreen behavior, physical-device installation, and code-signing setup are not covered.
+- No permanent GitHub Release has been created. Actions artifacts expire according to their retention setting.
 
 ## Product boundaries
 - No bank synchronization, cloud account, telemetry, automatic cancellation, exchange-rate lookup, or encrypted-at-rest claim.
@@ -20,6 +21,9 @@ The source-mode standard-library Python MVP is publicly available at https://git
 - No real financial data may enter fixtures, screenshots, workflow artifacts, issues, or version control.
 
 ## Recent completions
+- 2026-12-26 14:58 Published the redesigned finance workspace and added pinned one-file Windows packaging with real packaged CSV, SQLite, JSON export, keyboard shortcut, and screenshot verification.
+- 2026-12-26 13:48 Reworked the local interface into a branded finance workspace with a gradient canvas header, subscription-line artwork, adaptive compact branding, candidate counts, friendlier review labels, grouped import options, and refreshed local README images.
+- 2026-12-26 13:30 Refined the local Tkinter visual hierarchy with a dark header, accent summary cards, responsive metric wrapping, table striping, consistent buttons, and a higher-contrast evidence area; refreshed local README screenshots.
 - 2026-12-26 13:08 Added README badges for live core and Windows GUI status, supported Python versions, and validated desktop platforms.
 - 2026-12-26 12:59 Published the public English repository with local README interface screenshots and recorded the validated platform scope.
 - 2026-12-26 12:59 Fitted Windows capture windows to the available desktop and added out-of-bounds rejection to prevent black borders and clipped evidence.
@@ -30,6 +34,9 @@ The source-mode standard-library Python MVP is publicly available at https://git
 - 2026-12-26 11:31 Added standard-library CSV decoding, column mapping, amount normalization, occurrence-aware IDs, monthly/yearly candidates, review overrides, SQLite persistence, JSON analysis, and atomic private backups.
 
 ## Recent verification
+- 2026-12-26 14:58 Core run 51911732976 passed all four Ubuntu/Windows and Python 3.12/3.14 jobs. GUI run 51911731904 and job 160498349606 passed; the redesigned Windows source interface was visually reviewed in four states. Package run 51911733612 and job 160498354870 passed, producing Subwatch.exe with verified SHA-256 5390de9db3d8b2039858c990a22f478984626751e1307b0f55a21f6c1ee77394 and complete synthetic workflow evidence.
+- 2026-12-26 13:48 Re-ran 30 core tests and four real Linux GUI captures for the redesigned interface. Actual image review confirmed two full compact table rows, three complete CSV preview rows, visible review controls and scrollbars, correct totals, and intact CJK text. A 1200x760 to 960x640 to 1200x760 resize cycle also passed with header heights 136, 112, and 136 pixels. Windows remains unverified for this local redesign.
+- 2026-12-26 13:30 Ran 30 core tests and the real Linux GUI capture after the visual refresh. Actual PNG review confirmed complete CSV preview rows, responsive compact-card text, visible controls and scrollbars, correct totals, and intact CJK rendering. Windows rendering has not been re-run for this local refresh.
 - 2026-12-26 12:59 Core run 51899645382 at commit 88706faef6c5865fe71990cd732abbe498c0ed0b completed successfully. Jobs 160459860550, 160459860836, 160459860849, and 160459860872 passed on Ubuntu and Windows with Python 3.12 and 3.14.
 - 2026-12-26 12:59 Windows GUI run 51899673707 and job 160459956994 completed successfully. The desktop probe and four application PNGs were visually reviewed: no out-of-bounds black regions, missing controls, or overlap remained; status text, scrollbars, totals, and CJK text were visible.
 - 2026-12-26 12:59 Verified the public README and both raw PNG resources. Their SHA-256 values matched the local images, and local-only documentation and artifacts returned HTTP 404.

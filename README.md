@@ -2,12 +2,13 @@
 
 [![Core tests](https://github.com/miyazaki-ct/subwatch/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/miyazaki-ct/subwatch/actions/workflows/tests.yml)
 [![Windows GUI](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-gui.yml/badge.svg?branch=main)](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-gui.yml)
+[![Windows package](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-package.yml/badge.svg?branch=main)](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-package.yml)
 [![Python 3.12 | 3.14](https://img.shields.io/badge/Python-3.12%20%7C%203.14-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Linux and Windows](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows-2ea44f)](#current-validation)
 
 Subwatch is a local-first desktop utility for finding recurring charges in billing CSV files and tracking subscription costs. It runs entirely on the user's device: there is no account, server, bank synchronization, telemetry, or remote processing.
 
-The application uses Python's standard library and Tkinter. The current distribution is source-based; no standalone Windows executable is produced.
+The application uses Python's standard library and Tkinter. It can run from source or as a Windows executable built by the Windows package workflow.
 
 ## Interface
 
@@ -28,6 +29,18 @@ The application uses Python's standard library and Tkinter. The current distribu
 - Exports analysis JSON and creates restorable local JSON backups.
 
 Recurring charges are candidates, not guaranteed subscriptions. Rent, utilities, insurance, and other periodic payments can match the detector. Two matching charges produce a reviewable candidate; high-confidence automatic detection normally requires at least three charges, plausible intervals, and stable amounts. A missing charge never proves cancellation.
+
+## Windows executable
+
+The manually triggered [Windows package workflow](https://github.com/miyazaki-ct/subwatch/actions/workflows/windows-package.yml) builds a one-file `Subwatch.exe` on `windows-latest` with Python 3.12 and PyInstaller 6.22.3.
+
+1. Open a successful workflow run and download the `subwatch-windows-<run-id>` artifact.
+2. Verify `Subwatch.exe` against the included `Subwatch.exe.sha256` file.
+3. Run `Subwatch.exe`; Python does not need to be installed separately.
+
+The executable is unsigned and is currently distributed only as a temporary Actions artifact, not as a GitHub Release. Windows may display a SmartScreen prompt for an unsigned application.
+
+The packaged smoke test launches the actual executable with isolated synthetic data, imports CSV through the GUI, verifies three SQLite rows, exports an analysis containing one high-confidence candidate and three evidence rows, and captures the rendered application. No real statement or local database is uploaded.
 
 ## Requirements
 
@@ -113,6 +126,7 @@ Download and inspect the artifact from the completed Actions run. A green job or
 
 - Core tests pass on Ubuntu and Windows with Python 3.12 and 3.14.
 - Source-mode Windows GUI rendering and interactions were checked on a 1024x768 GitHub-hosted runner, including actual screenshot review.
+- The packaged Windows executable was built and smoke-tested through real CSV import, SQLite persistence, JSON export, and screenshot capture.
 - Physical Windows devices, every display scale, native file dialogs, and packaged executables remain outside the current validation scope.
 
 Detailed run evidence is recorded in [ROADMAP.md](ROADMAP.md).
