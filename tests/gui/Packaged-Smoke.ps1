@@ -22,8 +22,6 @@ public static class SubwatchNative {
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
     [DllImport("user32.dll")] public static extern bool MoveWindow(IntPtr hWnd, int x, int y, int width, int height, bool repaint);
-    [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
-    [DllImport("user32.dll")] public static extern void mouse_event(uint flags, uint dx, uint dy, uint data, UIntPtr extraInfo);
 }
 "@
 
@@ -141,10 +139,7 @@ if ($dialog -eq [IntPtr]::Zero) {
 Move-AppWindow $dialog 1024 768 0 0
 Activate-Window $dialog
 Capture-AppWindow $dialog "02-packaged-import-dialog.png"
-$dialogRect = Get-AppRect $dialog
-[void][SubwatchNative]::SetCursorPos($dialogRect.Right - 95, $dialogRect.Bottom - 32)
-[SubwatchNative]::mouse_event(0x0002, 0, 0, 0, [UIntPtr]::Zero)
-[SubwatchNative]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)
+[System.Windows.Forms.SendKeys]::SendWait("%i")
 Start-Sleep -Milliseconds 2500
 [System.Windows.Forms.SendKeys]::SendWait("{ENTER}")
 Start-Sleep -Milliseconds 2500
