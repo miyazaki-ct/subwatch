@@ -45,9 +45,10 @@ class ImportDialog:
         self.window.geometry("860x720")
         self.window.minsize(720, 580)
         self.window.transient(parent)
+        self.window.protocol("WM_DELETE_WINDOW", self.close)
         self.window.configure(background="#eef2f7")
         self._build()
-        self.window.bind("<Control-i>", lambda _: self._import())
+        self.window.bind_all("<Control-i>", lambda _: self._import())
 
     def _build(self) -> None:
         self.window.columnconfigure(0, weight=1)
@@ -154,7 +155,7 @@ class ImportDialog:
         footer.grid(row=3, column=0, sticky="ew")
         footer.columnconfigure(0, weight=1)
         ttk.Label(footer, text="The source file is read locally and never uploaded.", style="FooterMuted.TLabel").grid(row=0, column=0, sticky="w")
-        ttk.Button(footer, text="Cancel", command=self.window.destroy).grid(row=0, column=1, padx=(8, 0))
+        ttk.Button(footer, text="Cancel", command=self.close).grid(row=0, column=1, padx=(8, 0))
         ttk.Button(footer, text="Import transactions", style="Primary.TButton", command=self._import).grid(row=0, column=2, padx=(8, 0))
 
     def _selected(self, field: str) -> str:
@@ -184,6 +185,10 @@ class ImportDialog:
             )
         else:
             messagebox.showinfo("Import complete", message, parent=self.window)
+        self.close()
+
+    def close(self) -> None:
+        self.window.unbind_all("<Control-i>")
         self.window.destroy()
 
 
