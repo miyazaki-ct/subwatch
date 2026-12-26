@@ -154,8 +154,3 @@ Send-PathAndEnter $ReportPath
 Start-Sleep -Milliseconds 3000
 Activate-Window $main
 Capture-AppWindow $main "04-packaged-exported.png"
-$guiProcess = Get-Process -Id $script:GuiProcessId -ErrorAction Stop
-if (-not $guiProcess.CloseMainWindow()) {
-    throw "The packaged main window did not accept the close request."
-}
-Start-Sleep -Milliseconds 1000

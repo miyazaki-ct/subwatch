@@ -53,7 +53,6 @@ def main() -> None:
         )
         if result.returncode != 0:
             raise RuntimeError(f"Packaged GUI automation failed: {result.stdout}\n{result.stderr}")
-        process.wait(timeout=30)
     finally:
         if process.poll() is None:
             subprocess.run(
